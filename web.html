@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NovaScience Publishers</title>
+
+<style>
+
+/* ================= GENERAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172033;
+    background: #ffffff;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ================= NAVBAR ================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.navbar {
+    max-width: 1200px;
+    height: 75px;
+    margin: auto;
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #123c69;
+}
+
+.logo span {
+    font-size: 30px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #172033;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #1976d2;
+}
+
+.menu-btn {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+
+/* ================= HERO ================= */
+
+.hero {
+    max-width: 1200px;
+    min-height: 600px;
+    margin: auto;
+    padding: 70px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero-text {
+    width: 55%;
+}
+
+.small-title {
+    color: #1976d2;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #1976d2;
+}
+
+.hero-text > p {
+    color: #667085;
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+.hero-buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    display: inline-block;
+    background: #1976d2;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #125ca3;
+}
+
+.secondary {
+    background: white;
+    color: #1976d2;
+    border: 1px solid #1976d2;
+}
+
+
+/* ================= SCIENCE CARD ================= */
+
+.hero-image {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+}
+
+.science-card {
+    width: 330px;
+    height: 420px;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #0d3b66,
+        #1976d2
+    );
+
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 25px 50px rgba(25,118,210,0.25);
+
+    transform: rotate(3deg);
+}
+
+.atom {
+    font-size: 110px;
+    margin-bottom: 20px;
+}
+
+.science-card h2 {
+    font-size: 35px;
+    letter-spacing: 5px;
+}
+
+.science-card p {
+    margin-top: 15px;
+}
+
+
+/* ================= STATISTICS ================= */
+
+.stats {
+    background: #f1f7fc;
+
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+
+    padding: 40px 20px;
+
+    text-align: center;
+}
+
+.stats h2 {
+    color: #1976d2;
+    font-size: 32px;
+}
+
+.stats p {
+    color: #667085;
+    margin-top: 8px;
+}
+
+
+/* ================= SECTIONS ================= */
+
+.section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 20px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading p {
+    color: #1976d2;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.section-heading span {
+    color: #667085;
+}
+
+
+/* ================= BOOKS ================= */
+
+.book-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.book-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    transition: 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.book-cover {
+    height: 270px;
+    color: white;
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.book-cover small {
+    letter-spacing: 2px;
+}
+
+.book-cover h2 {
+    font-size: 28px;
+    margin-top: 25px;
+}
+
+.book-cover h3 {
+    font-size: 22px;
+}
+
+.book-cover p {
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.physics {
+    background: linear-gradient(150deg,#102a43,#1976d2);
+}
+
+.biology {
+    background: linear-gradient(150deg,#14532d,#22c55e);
+}
+
+.ai {
+    background: linear-gradient(150deg,#3b0764,#9333ea);
+}
+
+.chemistry {
+    background: linear-gradient(150deg,#7c2d12,#f97316);
+}
+
+.book-info {
+    padding: 20px;
+}
+
+.book-info h3 {
+    margin-bottom: 8px;
+}
+
+.book-info p {
+    color: #667085;
+    font-size: 14px;
+}
+
+.book-info span {
+    display: inline-block;
+
+    margin: 12px 0;
+
+    padding: 5px 9px;
+
+    background: #e8f3ff;
+    color: #1976d2;
+
+    font-size: 12px;
+
+    border-radius: 4px;
+}
+
+.book-info h4 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.book-info button {
+    width: 100%;
+    padding: 10px;
+
+    border: 1px solid #1976d2;
+    background: white;
+    color: #1976d2;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+.book-info button:hover {
+    background: #1976d2;
+    color: white;
+}
+
+.view-all {
+    display: block;
+
+    margin: 40px auto 0;
+
+    padding: 13px 25px;
+
+    border: 1px solid #1976d2;
+    color: #1976d2;
+    background: white;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+
+/* ================= CATEGORIES ================= */
+
+.categories {
+    background: #f7faff;
+    padding: 90px 20px;
+}
+
+.category-container {
+    max-width: 1200px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(6,1fr);
+
+    gap: 20px;
+}
+
+.category {
+    background: white;
+
+    padding: 30px 15px;
+
+    text-align: center;
+
+    border-radius: 10px;
+
+    border: 1px solid #e5e7eb;
+
+    transition: 0.3s;
+}
+
+.category:hover {
+    transform: translateY(-5px);
+    border-color: #1976d2;
+}
+
+.category div {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.category p {
+    color: #667085;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+
+/* ================= AUTHORS ================= */
+
+.authors {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.author {
+    width: 30%;
+
+    text-align: center;
+
+    padding: 35px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 10px;
+}
+
+.author-icon {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.author p {
+    color: #667085;
+    margin-top: 8px;
+}
+
+
+/* ================= ABOUT ================= */
+
+.about {
+    background: #0d3b66;
+    color: white;
+
+    padding: 90px max(20px,calc((100% - 1200px)/2));
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 60px;
+}
+
+.about-text {
+    width: 55%;
+}
+
+.about-text > p:first-child {
+    color: #8cc8ff;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.about-text h2 {
+    font-size: 42px;
+    margin: 20px 0;
+}
+
+.about-text > p:not(:first-child) {
+    color: #dbeafe;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.about-box {
+    width: 300px;
+    height: 300px;
+
+    border: 1px solid #7fb3df;
+
+    border-radius: 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.big-symbol {
+    font-size: 100px;
+}
+
+.about-box h3 {
+    font-size: 25px;
+}
+
+
+/* ================= CONTACT ================= */
+
+.contact {
+    max-width: 800px;
+    margin: auto;
+
+    padding: 90px 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+input,
+select,
+textarea {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: 1px solid #d0d5dd;
+
+    border-radius: 6px;
+
+    font-size: 15px;
+
+    font-family: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer {
+    background: #101828;
+    color: white;
+
+    padding: 60px 20px 20px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 50px;
+}
+
+.footer-content h3 {
+    margin-bottom: 20px;
+}
+
+.footer-content p {
+    color: #98a2b3;
+    line-height: 1.7;
+}
+
+.footer-content a {
+    display: block;
+    color: #98a2b3;
+    margin: 10px 0;
+}
+
+.footer-content a:hover {
+    color: white;
+}
+
+.copyright {
+    text-align: center;
+
+    border-top: 1px solid #344054;
+
+    margin-top: 40px;
+
+    padding-top: 20px;
+
+    color: #98a2b3;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-text,
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero-image {
+        margin-top: 50px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .book-container {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .category-container {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .stats {
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+
+    .about-text {
+        width: 100%;
+    }
+}
+
+
+@media(max-width:600px) {
+
+    .book-container {
+        grid-template-columns: 1fr;
+    }
+
+    .category-container {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .authors {
+        flex-direction: column;
+    }
+
+    .author {
+        width: 100%;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header>
+
+<nav class="navbar">
+
+<div class="logo">
+⚛ NovaScience
+</div>
+
+<ul class="nav-links">
+
+<li><a href="#home">Home</a></li>
+<li><a href="#books">Books</a></li>
+<li><a href="#categories">Categories</a></li>
+<li><a href="#authors">Authors</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+
+</ul>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+</nav>
+
+</header>
+
+
+
+<!-- ================= HERO ================= -->
+
+<section id="home" class="hero">
+
+<div class="hero-text">
+
+<p class="small-title">
+ADVANCING KNOWLEDGE
+</p>
+
+<h1>
+Discover the World of
+<span>Scientific Knowledge</span>
+</h1>
+
+<p>
+Explore high-quality scientific books, research publications,
+academic resources and innovative ideas from leading researchers
+around the world.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#books" class="btn">
+Explore Books
+</a>
+
+<a href="#contact" class="btn secondary">
+Publish With Us
+</a>
+
+</div>
+
+</div>
+
+
+<div class="hero-image">
+
+<div class="science-card">
+
+<div class="atom">
+⚛
+</div>
+
+<h2>SCIENCE</h2>
+
+<p>
+Research • Innovation • Discovery
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= STATISTICS ================= -->
+
+<section class="stats">
+
+<div>
+<h2>500+</h2>
+<p>Books Published</p>
+</div>
+
+<div>
+<h2>250+</h2>
+<p>Expert Authors</p>
+</div>
+
+<div>
+<h2>30+</h2>
+<p>Scientific Fields</p>
+</div>
+
+<div>
+<h2>25</h2>
+<p>Years of Excellence</p>
+</div>
+
+</section>
+
+
+
+<!-- ================= BOOKS ================= -->
+
+<section id="books" class="section">
+
+<div class="section-heading">
+
+<p>OUR COLLECTION</p>
+
+<h2>Featured Scientific Books</h2>
+
+<span>
+Explore our latest books written by researchers
+and experts from different scientific fields.
+</span>
+
+</div>
+
+
+<div class="book-container">
+
+
+<!-- BOOK 1 -->
+
+<div class="book-card">
+
+<div class="book-cover physics">
+
+<small>ADVANCED</small>
+
+<h2>QUANTUM</h2>
+
+<h3>PHYSICS</h3>
+
+<p>
+Modern Concepts & Applications
+</p>
+
+</div>
+
+<div class="book-info">
+
+<h3>Quantum Physics</h3>
+
+<p>Dr. Robert Anderson</p>
+
+<span>Physics</span>
+
+<h4>₹899</h4>
+
+<button onclick="buyBook('Quantum Physics')">
+View Book
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- BOOK 2 -->
+
+<div class="book-card">
+
+<div class="book-cover biology">
+
+<small>FUNDAMENTALS OF</small>
+
+<h2>MOLECULAR</h2>
+
+<h3>BIOLOGY</h3>
+
+<p>
+From Cells to Genes
+</p>
+
+</div>
+
+<div class="book-info">
+
+<h3>Molecular Biology</h3>
+
+<p>Dr. Sarah Williams</p>
+
+<span>Biology</span>
+
+<h4>₹749</h4>
+
+<button onclick="buyBook('Molecular Biology')">
+View Book
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- BOOK 3 -->
+
+<div class="book-card">
+
+<div class="book-cover ai">
+
+<small>INTRODUCTION TO</small>
+
+<h2>ARTIFICIAL</h2>
+
+<h3>INTELLIGENCE</h3>
+
+<p>
+Algorithms & Applications
+</p>
+
+</div>
+
+<div class="book-info">
+
+<h3>Artificial Intelligence</h3>
+
+<p>Dr. James Carter</p>
+
+<span>Computer Science</span>
+
+<h4>₹999</h4>
+
+<button onclick="buyBook('Artificial Intelligence')">
+View Book
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- BOOK 4 -->
+
+<div class="book-card">
+
+<div class="book-cover chemistry">
+
+<small>MODERN</small>
+
+<h2>ORGANIC</h2>
+
+<h3>CHEMISTRY</h3>
+
+<p>
+Principles & Reactions
+</p>
+
+</div>
+
+<div class="book-info">
+
+<h3>Organic Chemistry</h3>
+
+<p>Dr. Emily Brown</p>
+
+<span>Chemistry</span>
+
+<h4>₹799</h4>
+
+<button onclick="buyBook('Organic Chemistry')">
+View Book
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<button class="view-all" onclick="showMessage()">
+View All Books →
+</button>
+
+</section>
+
+
+
+<!-- ================= CATEGORIES ================= -->
+
+<section id="categories" class="categories">
+
+<div class="section-heading">
+
+<p>EXPLORE</p>
+
+<h2>Scientific Categories</h2>
+
+</div>
+
+
+<div class="category-container">
+
+
+<div class="category">
+
+<div>⚛️</div>
+
+<h3>Physics</h3>
+
+<p>120+ Books</p>
+
+</div>
+
+
+<div class="category">
+
+<div>🧬</div>
+
+<h3>Biology</h3>
+
+<p>150+ Books</p>
+
+</div>
+
+
+<div class="category">
+
+<div>🧪</div>
+
+<h3>Chemistry</h3>
+
+<p>100+ Books</p>
+
+</div>
+
+
+<div class="category">
+
+<div>💻</div>
+
+<h3>Computer Science</h3>
+
+<p>180+ Books</p>
+
+</div>
+
+
+<div class="category">
+
+<div>🌎</div>
+
+<h3>Environmental Science</h3>
+
+<p>70+ Books</p>
+
+</div>
+
+
+<div class="category">
+
+<div>🔬</div>
+
+<h3>Medical Science</h3>
+
+<p>130+ Books</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= AUTHORS ================= -->
+
+<section id="authors" class="section">
+
+<div class="section-heading">
+
+<p>OUR COMMUNITY</p>
+
+<h2>Meet Our Authors</h2>
+
+</div>
+
+
+<div class="authors">
+
+
+<div class="author">
+
+<div class="author-icon">
+👨‍🔬
+</div>
+
+<h3>
+Dr. Robert Anderson
+</h3>
+
+<p>
+Quantum Physics Researcher
+</p>
+
+</div>
+
+
+<div class="author">
+
+<div class="author-icon">
+👩‍🔬
+</div>
+
+<h3>
+Dr. Sarah Williams
+</h3>
+
+<p>
+Molecular Biology Expert
+</p>
+
+</div>
+
+
+<div class="author">
+
+<div class="author-icon">
+👨‍💻
+</div>
+
+<h3>
+Dr. James Carter
+</h3>
+
+<p>
+AI & Machine Learning Researcher
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about" class="about">
+
+<div class="about-text">
+
+<p>
+ABOUT NOVASCIENCE
+</p>
+
+<h2>
+Publishing Knowledge That Shapes the Future
+</h2>
+
+<p>
+NovaScience Publishers is dedicated to making scientific
+knowledge accessible to students, researchers, educators
+and professionals.
+</p>
+
+<p>
+We collaborate with scientists and academic experts to
+publish reliable, innovative and high-quality scientific content.
+</p>
+
+<button class="btn" onclick="showMessage()">
+Learn More
+</button>
+
+</div>
+
+
+<div class="about-box">
+
+<div class="big-symbol">
+∑
+</div>
+
+<h3>
+Research
+</h3>
+
+<p>
+Knowledge • Innovation • Discovery
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact" class="contact">
+
+<div class="section-heading">
+
+<p>GET IN TOUCH</p>
+
+<h2>Publish With Us</h2>
+
+<span>
+Have a scientific manuscript or research book?
+Send us your details.
+</span>
+
+</div>
+
+
+<form id="contactForm">
+
+<div class="form-row">
+
+<input
+type="text"
+placeholder="Your Name"
+required
+>
+
+<input
+type="email"
+placeholder="Email Address"
+required
+>
+
+</div>
+
+
+<input
+type="text"
+placeholder="Book / Manuscript Title"
+required
+>
+
+
+<select required>
+
+<option value="">
+Select Subject
+</option>
+
+<option>
+Physics
+</option>
+
+<option>
+Chemistry
+</option>
+
+<option>
+Biology
+</option>
+
+<option>
+Computer Science
+</option>
+
+<option>
+Medical Science
+</option>
+
+<option>
+Environmental Science
+</option>
+
+</select>
+
+
+<textarea
+placeholder="Tell us about your manuscript..."
+rows="6">
+</textarea>
+
+
+<button
+type="submit"
+class="btn">
+
+Submit Manuscript
+
+</button>
+
+</form>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<div class="footer-content">
+
+
+<div>
+
+<h2>
+⚛ NovaScience
+</h2>
+
+<p>
+Publishing scientific knowledge for
+a better and smarter future.
+</p>
+
+</div>
+
+
+<div>
+
+<h3>
+Quick Links
+</h3>
+
+<a href="#home">
+Home
+</a>
+
+<a href="#books">
+Books
+</a>
+
+<a href="#authors">
+Authors
+</a>
+
+<a href="#contact">
+Contact
+</a>
+
+</div>
+
+
+<div>
+
+<h3>
+Contact
+</h3>
+
+<p>
+📧 info@novascience.com
+</p>
+
+<p>
+📞 +91 98765 43210
+</p>
+
+<p>
+📍 New Delhi, India
+</p>
+
+</div>
+
+
+</div>
+
+
+<div class="copyright">
+
+© 2026 NovaScience Publishers.
+All Rights Reserved.
+
+</div>
+
+</footer>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+/* MOBILE MENU */
+
+function toggleMenu() {
+
+    const menu =
+        document.querySelector(".nav-links");
+
+    if (menu.style.display === "flex") {
+
+        menu.style.display = "none";
+
+    } else {
+
+        menu.style.display = "flex";
+
+        menu.style.flexDirection = "column";
+
+        menu.style.position = "absolute";
+
+        menu.style.top = "75px";
+
+        menu.style.right = "20px";
+
+        menu.style.background = "white";
+
+        menu.style.padding = "20px";
+
+        menu.style.boxShadow =
+            "0 10px 25px rgba(0,0,0,0.1)";
+    }
+}
+
+
+
+/* BOOK BUTTON */
+
+function buyBook(bookName) {
+
+    alert(
+        "You selected: " +
+        bookName +
+        "\n\nBook details and purchase options will be available soon."
+    );
+
+}
+
+
+
+/* VIEW ALL BOOKS */
+
+function showMessage() {
+
+    alert(
+        "More scientific books will be available soon!"
+    );
+
+}
+
+
+
+/* CONTACT FORM */
+
+document
+.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    alert(
+        "Thank you for contacting NovaScience Publishers!\n\n" +
+        "Your manuscript details have been submitted successfully."
+    );
+
+    this.reset();
+
+});
+
+</script>
+
+
+</body>
+</html>
